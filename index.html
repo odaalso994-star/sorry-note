@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ممكن دقيقة من وقتك؟</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #240b24 0%, #531b2c 55%, #160a1d 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+      gap: 14px;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 18px;
+      opacity: 0.35;
+      animation: floatUp linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0.45; }
+      100% { transform: translateY(-110vh) scale(1.4); opacity: 0; }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      padding: 32px 24px;
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      position: relative;
+      z-index: 2;
+    }
+
+    .emoji-top {
+      font-size: 46px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    h1 {
+      font-size: 23px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #ffd6de;
+    }
+
+    p {
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: #f4e6f6;
+      margin-bottom: 20px;
+    }
+
+    .message-box {
+      background: rgba(0, 0, 0, 0.28);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 20px;
+      font-size: 15px;
+      line-height: 2;
+      text-align: right;
+      border-right: 3px solid #ff6b8b;
+      color: #fff5f7;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 12px 24px;
+      border-radius: 50px;
+      border: none;
+      font-size: 15.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: linear-gradient(45deg, #ff4d6d, #ff758f);
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(255, 77, 109, 0.35);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffe3e8;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .reply-box {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      text-align: right;
+    }
+
+    .reply-box label {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffd6de;
+      margin-bottom: 10px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 105px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(0, 0, 0, 0.32);
+      color: #fff;
+      padding: 14px;
+      font-size: 14.5px;
+      line-height: 1.7;
+      resize: vertical;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    textarea::placeholder {
+      color: rgba(255, 230, 236, 0.55);
+    }
+
+    textarea:focus {
+      border-color: #ff758f;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #ffd6de;
+      min-height: 22px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .visits-footer {
+      position: relative;
+      z-index: 2;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 13.5px;
+      color: #ffd6de;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .visits-footer strong {
+      color: #fff;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="step1">
+    <span class="emoji-top">🥺</span>
+    <h1>عارف إنك زعلانة جداً..</h1>
+    <p>ممكن بس تاخدي نفس عميق وتقري الكلمتين دول من غير أي زعل أو حواجز؟</p>
+    <button class="btn-primary" onclick="goToStep2()">هقرأ الكلام</button>
+  </div>
+
+  <div class="card hidden" id="step2">
+    <span class="emoji-top">💌</span>
+    <h1>من قلبي بجد</h1>
+    <div class="message-box">
+      أنا كنت بحبك بجد، وكنتِ أغلى حد في حياتي، وعمري ما استخسرت فيكِ حاجة ولا كنت هقصر عشانك في أي حاجة.
+      <br><br>
+      بصراحة وحشتيني أوي.. وحشني كلامنا وضحكتنا ووجودك اللي كان بيفرق في يومي.
+      <br><br>
+      تعالي نتكلم مع بعض ونخرج ونصفي اللي بينا، ونرجع زي الأول وأحسن من الأول كمان.. من غير عناد ولا زعل يبعدنا.
+    </div>
+
+    <p style="font-size: 15px; margin-bottom: 16px;">إيه رأيك؟</p>
+    <div class="btn-group">
+      <button class="btn-primary" onclick="respond('forgave')">خلاص مسامحاك ❤️</button>
+      <button class="btn-secondary" onclick="respond('still_mad')">لسه زعلانة شوية</button>
+    </div>
+
+    <div class="reply-box">
+      <label for="leaveMessage">سيبيلي رسالة قبل ما تمشي</label>
+      <textarea id="leaveMessage" placeholder="اكتبي أي حاجة في قلبك هنا.. حتى لو كلمة واحدة"></textarea>
+      <button class="btn-primary" style="width: 100%;" onclick="sendReplyMessage()">ابعتي الرسالة</button>
+      <div class="status-msg" id="replyStatus"></div>
+    </div>
+  </div>
+
+  <div class="card hidden" id="step3">
+    <span class="emoji-top" id="finalEmoji">❤️</span>
+    <h1 id="finalTitle">شكراً إنك فتحتي</h1>
+    <p id="finalText"></p>
+  </div>
+
+  <div class="visits-footer" id="visitsBox">
+    <span>👁️ عدد الزيارات:</span>
+    <strong id="visitCount">...</strong>
+  </div>
+
+  <script>
+    const BOT_TOKEN = "9197106615:AAFarEzfDWSAPBGGXffkS4fGifaSEQiWOzQ";
+    const CHAT_ID = "8577705878";
+
+    let openedSent = false;
+
+    function sendTelegramNotification(message) {
+      const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+      const time = new Date().toLocaleString('ar-EG');
+      const device = /iPhone|iPad|iPod/i.test(navigator.userAgent)
+        ? "iPhone / iPad"
+        : /Android/i.test(navigator.userAgent)
+        ? "Android"
+        : "Computer";
+
+      const fullText = `${message}\n🕒 الوقت: ${time}\n📱 الجهاز: ${device}`;
+
+      return fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: CHAT_ID,
+          text: fullText
+        })
+      });
+    }
+
+    function updateVisitCounter() {
+      const countEl = document.getElementById("visitCount");
+      const namespace = "bodaa_sorry_page_v1";
+      const key = "visits";
+
+      fetch(`https://api.counterapi.dev/v1/${namespace}/${key}/up`)
+        .then(res => res.json())
+        .then(data => {
+          if (typeof data.count === "number") {
+            countEl.textContent = data.count;
+            return;
+          }
+          throw new Error("no count");
+        })
+        .catch(() => {
+          const localKey = "local_sorry_visits";
+          const next = (parseInt(localStorage.getItem(localKey) || "0", 10) + 1);
+          localStorage.setItem(localKey, String(next));
+          countEl.textContent = next;
+        });
+    }
+
+    window.addEventListener("load", () => {
+      if (!openedSent) {
+        openedSent = true;
+        sendTelegramNotification("👀 فتحت الموقع دلوقتي!").catch(() => {});
+      }
+      updateVisitCounter();
+      createHearts();
+    });
+
+    function goToStep2() {
+      document.getElementById("step1").classList.add("hidden");
+      document.getElementById("step2").classList.remove("hidden");
+      sendTelegramNotification("📩 دوست على (هقرأ الكلام).").catch(() => {});
+    }
+
+    function respond(choice) {
+      document.getElementById("step2").classList.add("hidden");
+      document.getElementById("step3").classList.remove("hidden");
+
+      const emoji = document.getElementById("finalEmoji");
+      const title = document.getElementById("finalTitle");
+      const text = document.getElementById("finalText");
+
+      if (choice === "forgave") {
+        emoji.textContent = "🥰";
+        title.textContent = "ربنا يخليكي ليا";
+        text.textContent = "بجد شكراً إنك هديتي واديتيني فرصة.. يلا نتكلم ونخرج ونرجع أحسن من الأول.";
+        sendTelegramNotification("🎉 اختارت: خلاص مسامحاك ❤️").catch(() => {});
+      } else {
+        emoji.textContent = "🥀";
+        title.textContent = "حقك ومقدر ده";
+        text.textContent = "خدي وقتك كامل، وأنا موجود ومستنيكي لما تحبي نتكلم.";
+        sendTelegramNotification("😔 اختارت: لسه زعلانة شوية").catch(() => {});
+      }
+    }
+
+    function sendReplyMessage() {
+      const input = document.getElementById("leaveMessage");
+      const status = document.getElementById("replyStatus");
+      const text = input.value.trim();
+
+      if (!text) {
+        status.textContent = "اكتبي رسالة الأول قبل ما تبعتيها.";
+        return;
+      }
+
+      status.textContent = "جاري الإرسال...";
+      sendTelegramNotification(`✍️ رسالة منها قبل ما تمشي:\n"${text}"`)
+        .then(res => {
+          if (!res.ok) throw new Error("failed");
+          input.value = "";
+          status.textContent = "رسالتك وصلت ❤️";
+        })
+        .catch(() => {
+          status.textContent = "حصلت مشكلة في الإرسال، حاولي تاني.";
+        });
+    }
+
+    function createHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.textContent = "❤";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 4 + 4) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 8000);
+      }, 650);
+    }
+  </script>
+</body>
+</html>
